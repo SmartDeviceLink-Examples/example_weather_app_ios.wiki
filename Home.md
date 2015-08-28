@@ -1,10 +1,10 @@
-# MobileWeather Tutorial
+# iOS Mobile Weather Tutorial
 
 This tutorial is designed to show you how to include the SmartDeviceLink SDK in your app and to help you get your app’s features onto the vehicle’s infotainment head unit. This tutorial uses an example app called MobileWeather to demonstrate the implementation of the SDK.
 The code for MobileWeather can be cloned from the following repository.
 
 ```
-$ git clone https://bitbucket.org/fmcalt/sdlmobile_ios_mobileweather_tutorial
+$ git clone https://github.com/smartdevicelink/sdl_mobileweather_tutorial_ios.git
 ```
 
 Please checkout the original source code of MobileWeather without any code related to SmartDeviceLink using the “clean” tag. Every step of this tutorial is based on this clean code.
