@@ -67,18 +67,11 @@ $ git checkout step-1.1
 
 ## Step 2: Update project info
 
-After integrating the SDK, you need to add a few settings to the project Info.plist file. Add the external accessories background mode and the following protocols, which your app can use to communicate with the head unit.
-```
-com.smartdevicelink.prot(0-29)
-```
-and if you want to support legacy versions of AppLink please add
-```
-com.ford.sync.prot0
-```
+After integrating the SDK, you need to add a few settings to the project Info.plist file. Add the external accessories background mode and the protocols `com.smartdevicelink.prot(0-29)`, which your app can use to communicate with the head unit. If you want to support legacy versions of AppLink please also add `com.ford.sync.prot0`.
 
 The SDK and the vehicle will use one of these protocols for communication, allowing up to 30 apps to connect to the vehicle at one time. See below the changes to the Info.plist file in XML representation:
 
-```
+```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>external-accessory</string>
@@ -136,7 +129,7 @@ The class `SDLProxy` will handle the communication and provide methods to send r
 
 Your app must not have multiple instances of the proxy. To ensure that your app will have only one active connection to the head unit you should implement the singleton pattern for a class called `SmartDeviceLinkService`. This class must implement the proxy listener and handle the lifecycle of the proxy object. This is how the class looks, including the required methods:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.h
 
 #import <Foundation/Foundation.h>
@@ -151,7 +144,7 @@ Your app must not have multiple instances of the proxy. To ensure that your app 
 
 The following code shows the initial implementation of the class.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 #import "SmartDeviceLinkService.h"
@@ -190,7 +183,7 @@ When the service is started, it must create and setup a proxy object. The method
 
 This code shows how to setup the proxy:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)setupProxy {
@@ -203,7 +196,7 @@ This code shows how to setup the proxy:
 
 A proxy object can only be used once for each connection to the head unit. When your phone gets disconnected from the head unit, you need to tear down the old proxy object. This code shows how to tear down the proxy:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)teardownProxy {
@@ -216,7 +209,7 @@ A proxy object can only be used once for each connection to the head unit. When 
 
 These two methods create or teardown the proxy. We should now call these methods in the right places. The proxy needs to be created when the service method “start” is called and destroyed when “stop” is called or the service has to be deallocated. A new proxy object has to be created when the phone gets disconnected from the head unit. Below you will see the methods to handle the proxy lifecycle:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)dealloc {
@@ -241,7 +234,7 @@ These two methods create or teardown the proxy. We should now call these methods
 
 Before starting any communication, we should add two more methods to the service class. By default, every request must have a correlation ID. This correlation ID can be used to identify a response to a specific request you sent to the head unit. In most cases, you don’t need to verify the correlation ID. For this reason, you can shrink your code by writing your own send method. This method handles the need for a correlation ID and still offers the ability to set a correlation ID manually. The following code shows a method called “nextCorrelationID” and “sendRequest” implemented inside of the service:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (NSNumber *)nextCorrelationID {
@@ -263,7 +256,7 @@ Before starting any communication, we should add two more methods to the service
 
 The next step is to register the app with the vehicle's head unit. All apps must register on the head unit and provide information like the app name. The following code shows how to build the `RegisterAppInterface` request manually and when to send it:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)onProxyOpened {
@@ -292,7 +285,7 @@ You can see that MobileWeather will register with the same app name and uses a s
 
 The service class is ready to connect and register with the head unit. We should now get the service class started. The best time to do this is when the app is started on the phone. Import the service header file in the `AppDelegate` class and start the service.
 
-```obj-c
+```objc
 // file AppDelegate.m
 
 #import "SmartDeviceLinkService.h"
@@ -330,7 +323,7 @@ We must now create a view that will replace the view of your app. To create the 
 
 After the view is made, we need to manage the lock screen. To do this we need two local notifications that will be performed by the `SmartDeviceLinkService` and which the `AppDelegate` will observe. MobileWeather uses notifications for many cases and already contains a Notifications file. Add these two notifications to the existing files.
 
-```obj-c
+```objc
 // file Notifications.h
 ...
 NSString * const SDLRequestsLockScreenNotification;
@@ -339,7 +332,7 @@ NSString * const SDLRequestsUnlockScreenNotification;
 
 And the implementation:
 
-```obj-c
+```objc
 // file Notifications.m
 ...
 NSString * const SDLRequestsLockScreenNotification =
@@ -350,7 +343,7 @@ NSString * const SDLRequestsUnlockScreenNotification =
 
 The `AppDelegate` class owns the app window that we use and replaces its root view controller. Add two properties to hold instance view controllers. One should hold the view controller of the original app e.g. coming from a storyboard and the other should hold an instance of the view controller managing the lock screen.
 
-```obj-c
+```objc
 // file AppDelegate.m
 
 @interface AppDelegate ()
@@ -361,7 +354,7 @@ The `AppDelegate` class owns the app window that we use and replaces its root vi
 
 Now add two methods to swap these view controllers. We will use these two methods through the notification center so add the notification parameter, too.
 
-```obj-c
+```objc
 // file AppDelegate.m
 
 @implementation AppDelegate
@@ -391,7 +384,7 @@ To get these methods to work we first need to get the view controller objects. T
 
 To call the methods we will use local notifications, so we need to add observers for them.
 
-```obj-c
+```objc
 // file AppDelegate.m
 
 - (BOOL)application:(UIApplication *)application
@@ -425,7 +418,7 @@ Right now, everything is prepared to switch to the root view controller of the a
 
 We now have methods to manage the lock screen by using notifications. We post these when the head unit sends lock screen notifications. In the OnLockScreenStatus notification, add the following code:
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)onOnLockScreenNotification:(SDLOnLockScreenStatus *)notification {
@@ -464,7 +457,7 @@ Before we get started with basic communication, we should prepare the app to wor
 
 The head unit's response provides information about the display type, text fields, graphic support, templates and many more. This step will show you how to find out if graphics can be shown, along with how many text fields and how many soft buttons can be used by the app. In addition, we will save the list of available templates.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 @interface SmartDeviceLinkService () <SDLProxyListener>
@@ -493,7 +486,7 @@ The head unit's response provides information about the display type, text field
 
 By now, we have the properties written that will hold the information about the head unit. To fill these properties with values we will use the response method of the `RegisterAppInterface` request.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)onRegisterAppInterfaceResponse:(SDLRegisterAppInterfaceResponse *)response {
@@ -503,14 +496,14 @@ By now, we have the properties written that will hold the information about the 
 
 Set the property and find out if the head unit supports graphics.
 
-```obj-c
+```objc
   // are graphics supported?
   [self setGraphicsAvailable:[[[response displayCapabilities] graphicSupported] boolValue]];
 ```
 
 In future steps we will use this property to set an app icon or to send an image of the weather condition. Now, we must find out the display type to know how many text fields and how many soft buttons are supported.
 
-```obj-c
+```objc
   // get the display type
   SDLDisplayType *display = [[response displayCapabilities] displayType];
 
@@ -537,7 +530,7 @@ In future steps we will use this property to set an app icon or to send an image
 
 Finally, we can identify what templates are available to the app. For this app, it's okay to just use the default non-media app layout.
 
-```obj-c
+```objc
   // get the available templates
   [self setTemplatesAvailable:[[response displayCapabilities] templatesAvailable]];
 
@@ -547,7 +540,7 @@ Finally, we can identify what templates are available to the app. For this app, 
 
 Now we just need a method to send the request to set the display layout.
 
-```obj-c
+```objc
 - (void)registerDisplayLayout:(NSString *)layout {
   if ([[self templatesAvailable] containsObject:layout]) {
     SDLSetDisplayLayout *request = [[SDLSetDisplayLayout alloc] init];
@@ -569,7 +562,7 @@ $ git checkout step-1.5
 
 The previous step uses information coming from the head unit. In addition to display capabilities, you can get the configured language of the head unit. SmartDeviceLink differs between voice related language and display language. In most cases they are set to the same language, but it is possible for the language of the phone to differ from the language of the head unit. In that case, you must determine if your app is able to handle the head unit's language and, if so, send a `ChangeRegistration` request, which informs the head unit that the app can handle the head unit language. The app must also load the localization files based on the new languages. Instead of changing the language of the whole app, it is possible to create a new bundle and locale object based on the new language. The following code shows how to deal with `ChangeRegistration` and the head unit language.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 #import "Localization.h"
@@ -611,7 +604,7 @@ The previous step uses information coming from the head unit. In addition to dis
 
 The `ChangeRegistration` request will notify the head unit that the app can handle the language of the head unit.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)changeRegistration {
@@ -630,7 +623,7 @@ The localization of every text for your vehicle integration can now be done by u
 
 To access the localization use the following code with the desired key to use the head unit language.
 
-```obj-c
+```objc
 [[self localization] stringForKey:@"key"]
 ```
 
