@@ -19,7 +19,7 @@ You should now be able to open the project and build the app for your device. Ev
 
 First, open and run the project in order to get used to the native version of MobileWeather. The app will ask you for an API key, which you can get from `https://developer.forecast.io/` after registering. Then, go to the Settings app on your phone or simulator and enter your API key in the MobileWeather settings. After familiarizing yourself with the native version, close Xcode and the terminal.
 
-## [Home](Home)
+### [Home](Home)
 ### [Section 1: Preparation](Section-1-Preparation)
 ### [Section 2: Basic communication](Section-2-Basic-communication)
 ### [Section 3: Change units with interactions](Section-3-Change-units-with-interactions)
