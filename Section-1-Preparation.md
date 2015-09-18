@@ -2,7 +2,7 @@
 
 The following steps will show you how to integrate the SmartDeviceLink SDK with your app, including the project configuration and the code needed to register your app with the head unit. These steps are mandatory for all apps.
 
-If you want to see the resulting code for this or any other section, use:
+If you want to see the resulting code for this section, use:
 
 ```
 $ git checkout section-1
@@ -59,7 +59,7 @@ Follow these steps to add the SDK to your project:
 2. Open “Link Binary With Libraries” and select `ExternalAccessory.framework`, then add `SmartDeviceLink.framework`
 3. Open “Embed Frameworks” and select `SmartDeviceLink.framework`
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.1
@@ -67,11 +67,18 @@ $ git checkout step-1.1
 
 ## Step 2: Update project info
 
-After integrating the SDK, you need to add a few settings to the project Info.plist file. Add the external accessories background mode and the protocols `com.smartdevicelink.prot(0-29)`, which your app can use to communicate with the head unit. If you want to support legacy versions of AppLink please also add `com.ford.sync.prot0`.
+After integrating the SDK, you need to add a few settings to the project Info.plist file. Add the external accessories background mode and the following protocols, which your app can use to communicate with the head unit.
+```
+com.smartdevicelink.prot(0-29)
+```
+and if you want to support legacy versions of AppLink please add
+```
+com.ford.sync.prot0
+```
 
 The SDK and the vehicle will use one of these protocols for communication, allowing up to 30 apps to connect to the vehicle at one time. See below the changes to the Info.plist file in XML representation:
 
-```xml
+```
 <key>UIBackgroundModes</key>
 <array>
   <string>external-accessory</string>
@@ -113,7 +120,7 @@ The SDK and the vehicle will use one of these protocols for communication, allow
 </array>
 ```
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.2
@@ -303,7 +310,7 @@ The service class is ready to connect and register with the head unit. We should
 
 When connecting your phone to the head unit over USB you should see the app listed. We can now move forward to the next steps.
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.3
@@ -445,7 +452,7 @@ When the head unit tells the app to manage the lock screen, this code posts the 
 * **OPTIONAL:** The lock screen can be visible (but is not required) when the app is started and the vehicle is not in motion. In some cases, it can be helpful for the app to avoid having both the phone UI and the head unit view available to the user, e.g. showing a playlist on the head unit while editing it on the phone at the same time.
 * **OFF:** The lock screen must be removed when the phone is disconnected or the app is no longer available on the head unit. The user can close the app on the head unit or turn off the vehicle.
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.4
@@ -552,7 +559,7 @@ Now we just need a method to send the request to set the display layout.
 
 This app uses the graphic support to show an icon indicating the weather condition. The display type will influence the amount of text displayed on the screen and how many soft buttons the app can use. The list of templates available on the screen is used immediately. MobileWeather sets the display layout to the non-media template, which provides enough space for text and a graphic space. Older displays do not support templates. For that reason, the new method will check if the desired layout exists.
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.5
@@ -631,7 +638,7 @@ The standard `NSLocalizedString` feature uses the phone language, and can still 
 
 All subsequent steps in this tutorial will be without localization but all commits of the repository will use localized string for a more detailed explanation of this localization.
 
-To see the result:
+To see the result of this step:
 
 ```
 $ git checkout step-1.6

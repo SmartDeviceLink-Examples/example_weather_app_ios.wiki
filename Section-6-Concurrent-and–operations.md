@@ -16,7 +16,7 @@ $ git checkout section-6
 
 Before we start sending sequential requests we start with handling them. First thing needed is a collection object to hold pending requests to be sent sequentially.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 @interface SmartDeviceLinkService () <SDLProxyListener>
@@ -32,7 +32,7 @@ Before we start sending sequential requests we start with handling them. First t
 
 The dictionary will hold all requests need to be sent sequentially. The key of this collection will hold the correlation ID of the response for that we are waiting for. This key will be linked to the next pending request. The following method will be used to identify the next request based on the correlation ID of the response.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)handleSequentialRequestsForResponse:(SDLRPCResponse *)response {
@@ -50,7 +50,7 @@ This method gets the correlation ID of a response received by the head unit. Usi
 
 Still there is one thing missing. The method from above must be called somewhere. Add the following line to all the responses your app can receive. The following code will show the method for RegisterAppInterface response as an example.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)onRegisterAppInterfaceResponse:(SDLRegisterAppInterfaceResponse *)response {
@@ -71,7 +71,7 @@ $ git checkout step-6.1
 
 In the preparation section we have added a method to send requests with automatic handling of correlation IDs. This method is great to handle correlation Ids but it cannot help to send requests sequentially. For this reason we will add a new method
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 
 - (void)sendRequestArray:(NSArray *)requests sequentially:(BOOL)sequential {
@@ -81,7 +81,7 @@ In the preparation section we have added a method to send requests with automati
 
 This method can be used in the app to send requests sequentially if desired. First we need to validate if the requests array is valid.
 
-```obj-c
+```objc
   if (requests == nil || [requests count] == 0) {
     return;
   }
@@ -89,7 +89,7 @@ This method can be used in the app to send requests sequentially if desired. Fir
 
 Now we will add the code to handle requests sequentially.
 
-```obj-c
+```objc
   if (sequential) {
     for (NSUInteger index = 0; index < [requests count] - 1; index++) {
       // get the request to that a sequential request should be performed
@@ -112,7 +112,7 @@ This code will loop through all requests in the array and pick a request and its
 
 At the end we will support sending an array of concurrent request.
 
-```obj-c
+```objc
   else {
     for (SDLRPCRequest *request in requests) {
       [self sendRequest:request];
@@ -130,7 +130,7 @@ $ git checkout step-6.2
 
 The current functionality to show push notifications of weather alerts is not able to show more then one alert at the same time. Now, we have a mechanism to show every request sequentially. This applies to `Alert` requests, too. Sending them sequentially will result into a behavior while each alert is waiting until the previous alert is dismissed.
 
-```obj-c
+```objc
 // file SmartDeviceLinkService.m
 - (void)handleWeatherDataUpdate:(NSNotification *)notification {
   ...

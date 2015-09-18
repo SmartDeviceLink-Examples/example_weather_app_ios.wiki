@@ -1,8 +1,8 @@
 # Section 2: Basic communication
 
-The following steps show how basic RPCs work. This includes the most important requests called `Show`, `Speak`, `Alert`, `AddCommand` and the most important notification, `OnHMIStatus`. The request `RegisterAppInterface` has been used already in the previous steps. One step will show how to get head unit information from the response of `RegisterAppInterface` and the use of `ChangeRegistration`.
+The following steps will show you how RPCs work. This includes the most important requests, `Show`, `Speak`, `Alert`, `AddCommand` and the most important notification, `OnHMIStatus`. The request `RegisterAppInterface` has been used already in the previous steps. One step will show how to get head unit information from the response of `RegisterAppInterface` and the use of `ChangeRegistration`.
 
-If you want to see the result of this section, please feel free to check out the changes to the project. Still you may not come around going through step 1 of section 1 to create the SmartDeviceLink SDK.
+If you want to see the resulting code for this section, use:
 
 ```
 $ git checkout section-2
@@ -10,7 +10,7 @@ $ git checkout section-2
 
 ## Step 1: Send a welcome message
 
-The app can now connect to the head unit and handles the lock screen properly. Now the app should welcome the user. First, we need a method that sends a Show and a Speak RPC for the welcome message. We should enable the app to send the Speak request only if desired. This way we can use this method for different use cases. Later in this tutorial we will call this method multiple times and we don't want to hear this welcome prompt all the time.
+The app can now connect to the head unit and handles the lock screen properly. Now the app should welcome the user. First, we need a method that sends a Show and a Speak RPC for the welcome message. We should enable the app to send the Speak request only if desired. This way we can use this method for different use cases. Later in this tutorial we will call this method multiple times and we don't want to hear the welcome prompt every time.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -32,7 +32,7 @@ The app can now connect to the head unit and handles the lock screen properly. N
 }
 ```
 
-Before we call this method and start sending a welcome message to the head unit we must ensure to identify when the app gets started by the user. This can be done by using the `OnHMIStatus` notification. This notification informs the app about the current system context, the audio streaming state and about the HMI level on the head unit. When your app receives the HMI level FULL you know that the app is visible on the screen of the head unit. When receiving the HMI level FULL for the first time you know that the app was started by the user. To identify the first time notification add a Boolean property to the service class set to YES when receiving the first time the HMI level FULL and set to NO when setting up a proxy object.
+Before we call this method and send a welcome message to the head unit we must determine when the app has been opened by the user. This can be done by using the `OnHMIStatus` notification. This notification informs the app of the current system context, the audio streaming state and the HMI level on the head unit. When your app receives HMI level FULL notification you know that the app is visible on the screen of the head unit. Receiving HMI level FULL for the first time indicates that the app was started by the user. To identify the first time notification, add a Boolean property to the service class set to YES when receiving HMI level FULL the first time and set to NO when setting up a proxy object.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -61,7 +61,7 @@ Before we call this method and start sending a welcome message to the head unit 
 }
 ```
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.1
@@ -69,7 +69,7 @@ $ git checkout step-2.1
 
 ## Step 2: Show current weather conditions
 
-The previous step was using a Show and Speak request in a very simple way. Now we will try to show a more realistic use case. For a weather app it is very important to show the current weather conditions. To do this we will create a new method to show the weather conditions by using a Show and a Speak request. In case the app has not received any data we use the Alert request to present a popup on the head unit explaining this.
+The previous step used a Show and Speak request in a very simple way. Now we will try to show a more realistic use case. For a weather app it is very important to show the current weather conditions. To do this we will create a new method using a Show and a Speak request. If the app has not received any data we use the Alert request to present a popup on the head unit explaining this.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -81,26 +81,26 @@ The previous step was using a Show and Speak request in a very simple way. Now w
 }
 ```
 
-First we will check if weather conditions exist. Then we directly start with finding out what units we need based on the user settings.
+First we will check if weather condition data exists. Then we find out what units we need to use based on the user settings.
 
 ```objc
-  if (conditions != nil) {
-    // use these types for unit conversion
-    UnitPercentageType percentageType = UnitPercentageDefault;
-    UnitTemperatureType temperatureType = UnitTemperatureCelsius;
-    UnitSpeedType speedType = UnitSpeedMeterSecond;
+if (conditions != nil) {
+  // use these types for unit conversion
+  UnitPercentageType percentageType = UnitPercentageDefault;
+  UnitTemperatureType temperatureType = UnitTemperatureCelsius;
+  UnitSpeedType speedType = UnitSpeedMeterSecond;
 
-    if ([[WeatherDataManager sharedManager] unit] == UnitTypeMetric) {
-      temperatureType = UnitTemperatureCelsius;
-      speedType = UnitSpeedKiloMeterHour;
-    }
-    else if ([[WeatherDataManager sharedManager] unit] == UnitTypeImperial) {
-      temperatureType = UnitTemperatureFahrenheit;
-      speedType = UnitSpeedMileHour;
-    }
+  if ([[WeatherDataManager sharedManager] unit] == UnitTypeMetric) {
+    temperatureType = UnitTemperatureCelsius;
+    speedType = UnitSpeedKiloMeterHour;
+  }
+  else if ([[WeatherDataManager sharedManager] unit] == UnitTypeImperial) {
+    temperatureType = UnitTemperatureFahrenheit;
+    speedType = UnitSpeedMileHour;
+  }
 ```
 
-Based on the settings we will use the proper units to be shown to the user. Now we can start to create the Show request that will show the current conditions in the first line. The second line will be used if available and filled with the temperature, humidity and the wind speed. At the end we just send this show request to the head unit.
+Now we can create the Show request that will show the current conditions in the first line. The second line will be used if available and filled with the temperature, humidity and the wind speed. At the end we just send this show request to the head unit.
 
 ```objc
     SDLShow *showRequest = [[SDLShow alloc] init];
@@ -120,7 +120,7 @@ Based on the settings we will use the proper units to be shown to the user. Now 
     [self sendRequest:showRequest];
 ```
 
-We should also use the Speak request to make use of the voice engine. This Speak request will speak out the current weather conditions in a full sentence.
+We should also use the Speak request to make use of the voice engine. This Speak request will speak the current weather conditions in a full sentence.
 
 ```objc
     if (withSpeak) {
@@ -140,7 +140,7 @@ We should also use the Speak request to make use of the voice engine. This Speak
   }
 ```
 
-At the end in case weather conditions does not exist we will send an Alert request to explain that weather conditions are not available.
+Finally, in case the weather condition is not available we will send an Alert request to explain that weather conditions are not available.
 
 ```objc
   else {
@@ -152,9 +152,9 @@ At the end in case weather conditions does not exist we will send an Alert reque
   }
 ```
 
-Done. The method can now show and read out the current weather conditions. We don't have any place to call the method right now. The next step will provide a voice command to perform this operation.
+Done. The method can now display and read out the current weather conditions, but we don't have any place to call it just yet. The next step will provide a voice command to perform this operation.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.2
@@ -162,9 +162,9 @@ $ git checkout step-2.2
 
 ## Step 3: Use voice commands
 
-In SmartDeviceLink, voice commands are the most important way to give the user the option to control the app through the head unit. Voice commands will be used inside an in-app menu and are accessible through the voice engine. All voice commands can be used by the user by pressing the push-to-talk button.
+In SmartDeviceLink, voice commands are the most important option we give the user for controlling the app through the head unit. Voice commands will be used within an in-app menu and are accessible through the voice engine. All voice commands can be accessed by pressing the PTT (push-to-talk) button.
 
-In this step, MobileWeather will provide voice commands to show the current conditions. This voice command will be added right after the welcome message has been sent.
+In this step, we'll give MobileWeather the ability to use voice commands to show the current conditions. The voice commands will be added right after the welcome message has been sent.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -194,7 +194,7 @@ In this step, MobileWeather will provide voice commands to show the current cond
 }
 ```
 
-The example above shows the request to add the voice command for "current conditions". This request contains menu parameters that are used to list the command in the in-app menu. An array of VR (voice recognition) commands gives the user a list of possible options what to say. When the user presses the PTT button he can say "show current conditions", "current conditions" or just "conditions". The head unit will detect the voice command and return this as a notification to the app by using the specified command ID.
+The above example shows the request to add the voice command for "current conditions". This request contains menu parameters that are used to list the command in the in-app menu. An array of voice recognition (VR) commands gives the user a list of possible options what to say. When the user presses the PTT button he can say "show current conditions", "current conditions" or just "conditions". The head unit will detect the voice command and return this as a notification to the app by using the specified command ID.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -214,7 +214,7 @@ The example above shows the request to add the voice command for "current condit
 
 The command ID is used to return back to the app when a voice command was performed. The notification contains more information e.g. how the user performed the command, either via voice or through the in-app menu. To avoid magic numbers in your implementation it is recommended to name these IDs somewhere e.g. by using defines or constant variables.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.3
@@ -222,9 +222,9 @@ $ git checkout step-2.3
 
 ## Step 4: Use hard buttons
 
-Hard buttons are buttons that are available on the control panel on the head unit. An app can subscribe to these buttons so they receive notifications when the user presses these buttons. An app can only subscribe to named buttons like OK, the preset buttons (0-9) or seek left and right in case of a media app. We will demonstrate how to subscribe to the PRESET_1 button and we will repeat the call of the weather conditions.
+Hard buttons are buttons that are available on the control panel on the head unit. An app can subscribe to these buttons so they receive notifications when the user presses these buttons. An app can only subscribe to named buttons like OK, the preset buttons (0-9) or seek left and right in the case of a media app. We will demonstrate how to subscribe to the PRESET_1 button and we will repeat the call of the weather conditions.
 
-Future steps will add more type of weather data like daily or hourly forecasts so let's create a method to repeat the weather condition. Later in this tutorial we will add other types of weather data to be repeated.
+Future steps will add more types of weather data, like daily or hourly forecasts, so let's create a method to repeat the weather condition. Later in this tutorial we will add the other types of weather data.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -248,7 +248,7 @@ Now we should create a method to subscribe to the button.
 }
 ```
 
-This is it already. Call this method on app startup on the head unit.
+Call this method on app startup on the head unit.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -262,7 +262,7 @@ This is it already. Call this method on app startup on the head unit.
 }
 ```
 
-Now every time the user presses this button your app receives an `OnButtonPress` notification but currently nothing will happen. We must detect inside this notification that this button was pressed and call the repeat method.
+Now every time the user presses this button your will receive an `OnButtonPress` notification. Currently nothing will happen, so we must detect inside this notification that the button was pressed and call the repeat method.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -276,7 +276,7 @@ Now every time the user presses this button your app receives an `OnButtonPress`
 
 It's done. Now the current weather conditions will be repeated when this button is pressed.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.4
@@ -284,7 +284,7 @@ $ git checkout step-2.4
 
 ## Step 5: Use soft buttons
 
-Soft buttons are a very good way to provide key features of the app accessible very fast in your app. Soft buttons can be added to a Show request to be shown usually at the bottom of the screen. Alerts support soft buttons, too. This way you can show a popup to the user to make a specific decision on a short question. This step will add a soft button to the screen to make it easy to show the current weather conditions.
+Soft buttons are a good way to make key features of the app easily accessible. Soft buttons can be added to a Show request to be shown on-screen, usually at the bottom of the screen. Alerts support soft buttons, too. This way you can show a popup to the user to make a specific decision on a short question. This step will add a soft button to the screen to make it easy to show the current weather conditions.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -328,9 +328,9 @@ This method can now be used for the Show requests of the welcome message and for
 }
 ```
 
-This example code will build an array of soft buttons based on the head unit variant. If no soft buttons are available it will return nothing. This way the code is still compatible to older head units. Currently the app offers only soft button that will be used in the welcome message and to show current conditions. All future steps will modify the list of soft buttons in the repository but will not be mentioned again in this tutorial.
+This example code will build an array of soft buttons based on the head unit variant. If no soft buttons are available it will return nothing. This way the code is still compatible with older head units. Currently the app only offers soft buttons that will be used in the welcome message and to show current conditions. All future steps will modify the list of soft buttons in the repository, but it will not be mentioned again in this tutorial.
 
-To react on a button press your app receives an `OnButtonPress` notification. Add the notification method and put in the call to show the current weather conditions.
+In reaction to a button press your app receives an `OnButtonPress` notification. Add the notification method and put in the call to show the current weather conditions.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -352,9 +352,9 @@ To react on a button press your app receives an `OnButtonPress` notification. Ad
 }
 ```
 
-First we need to check out if a soft button (custom button) was pressed. Then we fetch the button id and try to find out what command to perform. If the button for current conditions was pressed we send the weather conditions to the head unit.
+First we determine if a soft button (custom button) has been pressed. Then we fetch the button id and try to find out what command to perform. If the button for current conditions was pressed we send the weather conditions to the head unit.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.6
@@ -362,9 +362,9 @@ $ git checkout step-2.6
 
 ## Step 6: Set global properties
 
-At any time the user can say "help" to get needed information to work with your app. This also applies when the user says nothing. SmartDeviceLink solves this by providing help prompts and timeout prompts. These two prompts are used when the user presses the push-to-talk (PTT) button. The user will then get access to the apps help menu that an app can modify by using the RPC called SetGlobalProperties.
+At any time the user can say "help" to get information about how to work with your app. This is also the default behavior when the user says nothing. SmartDeviceLink solves this by providing help prompts and timeout prompts. These two prompts are used when the user presses the push-to-talk (PTT) button. The user will then get access to the app's help menu, which the app can modify by using the SetGlobalProperties RPC.
 
-In most cases it is sufficient to prompt the list of voice commands and give guidance what the most important commands do. Additionally you can list the most important voice commands on the head unit. Currently the app offers only one voice command that will be set to the global properties in this step. All future steps will modify the global properties in the repository but will not be mentioned again in this tutorial.
+In most cases it is sufficient to prompt the list of voice commands and give guidance on what the most important commands do. You can also list the most important voice commands on the head unit. Currently the app offers only one voice command, which will be set in global properties in this step. All future steps will modify the global properties in the repository but it will not be mentioned again in this tutorial.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -394,11 +394,11 @@ In most cases it is sufficient to prompt the list of voice commands and give gui
 
 The head unit will use this information to prepare a help prompt, a timeout prompt and a list of VR help items.
 
-In this example it is done very simple as help prompt and timeout prompt are created by a simple string using the TTS chunk factory. The prompts are added to a voice template in the configured language of the head unit. For English the template is "You can say {prompt}, help or cancel". In this example the complete prompts will be "You can say Current conditions, help or cancel".
+In this example the help prompt and timeout prompt are created by a simple string using the TTS chunk factory. The prompts are added to a voice template in the configured language of the head unit. For English the template is "You can say {prompt}, help or cancel". In this example the complete prompt will be "You can say Current conditions, help or cancel".
 
-The VR help items will be listed on the screen of the head unit. These help items will immediately visible on the screen when the user presses PTT while the app is in foreground on the head unit.
+The VR help items will be listed on the screen of the head unit. These help items will be immediately visible on the screen when the user presses PTT while the app is in foreground on the head unit.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.6
@@ -406,9 +406,9 @@ $ git checkout step-2.6
 
 ## Step 7: Push notifications for weather alerts
 
-In this step of the tutorial, we will add push notification like popups to inform the user about weather alerts e.g. a blizzard.
+In this step of the tutorial, we will add push notification to inform the user about weather alerts, e.g. a blizzard.
 
-Push notifications can be shown while the app is in foreground or background HMI level. This means that the app was started on the head unit but another app is in foreground or the head unit is playing radio or CD. We need to remember the current HMI level of the app. In addition the app must remember what weather alerts are known to the user. These two properties can be added similar to the proxy property.
+Push notifications can be shown while the app is in foreground or background HMI level. This means that the app was started on the head unit but another app is in foreground or the head unit is playing radio or CD. We need to know the apps current HMI level and it must remember which weather alerts have already been shown to the user.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -431,7 +431,7 @@ Push notifications can be shown while the app is in foreground or background HMI
 }
 ```
 
-These two new properties will remember the current HMI level and all weather alerts that have been visible to the user already. The app uses local notifications to distribute updates to the weather data including weather alerts. To receive and handle weather alerts we need a new method.
+These two new properties will remember the current HMI level and all weather alerts that have been shown to the user already. The app uses local notifications to distribute updates to the weather data, including weather alerts. To receive and handle weather alerts we need a new method.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -441,7 +441,7 @@ These two new properties will remember the current HMI level and all weather ale
 }
 ```
 
-First of all push notifications will only work in the HMI levels FULL, LIMITED and BACKGROUND. HMI level NONE means the app is not started on the head unit. Therefore, we are not allowed to send them. Following code will stop if the HMI level is NONE.
+Push notifications only work in the HMI levels FULL, LIMITED and BACKGROUND. HMI level NONE means the app is not started on the head unit. Therefore, we are not allowed to send them. The following code will stop if the HMI level is NONE.
 
 ```objc
   // move forward only if HMI level is not NONE
@@ -451,7 +451,7 @@ First of all push notifications will only work in the HMI levels FULL, LIMITED a
   }
 ```
 
-Next, we need to fetch the current weather alerts from the data update. We only need to move forward if the current data contains weather alerts.
+Next, we need to fetch weather alerts from the data update. We only need to move forward if the current data contains new weather alerts.
 
 ```objc
   // get alerts and move forward if the array is not empty
@@ -461,7 +461,7 @@ Next, we need to fetch the current weather alerts from the data update. We only 
   }
 ```
 
-Now we have a list of current alerts and known alerts. We now need a list of unknown alerts. This can be done very simple by using the set collections. As before we don't need to move forward if we don't have unknown alerts.
+Now we have a list of current alerts and known alerts. We also need a list of unknown alerts. This can be done by using the set collections. Just like before, we don't need to move forward if we don't have unknown alerts.
 
 ```objc
   // get copies of mutable sets for known and unknown weather alerts
@@ -489,7 +489,7 @@ We can now start to prepare push notifications for weather alerts. A weather ale
   [formatterSpeak setDateFormat:@"d. 'of' MMMM, h a"];
 ```
 
-Mostly there is one weather alert around. In this example, we will use the most recent weather alert and present this to the user.
+Usually there is only one weather alert around. In this example, we will use the most recent weather alert and present it to the user.
 
 ```objc
   NSSortDescriptor *sorter = [NSSortDescriptor
@@ -500,7 +500,7 @@ Mostly there is one weather alert around. In this example, we will use the most 
   Alert *alert = [unknownSorted lastObject];
 ```
 
-The weather alert is now fetched. We can now create the text-to-speech (TTS) chunk and the alert request. The TTS chunk will use the date formatter for speak. The alert request will get the TTS chunk and two lines of text. The first line will be the alert title. The second line will use the expiration date with the date formatter for the display. At the
+We can now create the text-to-speech (TTS) chunk and the alert request. The TTS chunk will use the date formatter for speak. The alert request will get the TTS chunk and two lines of text. The first line will be the alert title. The second line will use the expiration date with the date formatter for the display.
 
 ```objc
   NSString *chunk = [NSString stringWithFormat:@"%@ until %@",
@@ -521,7 +521,7 @@ At the end we only need to send this request and add the weather alert to the li
   [[self currentKnownAlerts] addObject:alert];
 ```
 
-This alert will now be visible on the screen. But this method is not called at any place. We should add an observer when new data is received to call this method.
+This alert will now be visible on the screen, once it is called. We should add an observer to call this method when new data is received.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -545,7 +545,7 @@ This alert will now be visible on the screen. But this method is not called at a
 
 While the app is connected to the head unit and the proxy is opened the push notifications will be performed.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-2.7

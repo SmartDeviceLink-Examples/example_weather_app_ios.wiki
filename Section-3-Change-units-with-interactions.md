@@ -1,12 +1,12 @@
 # Section 3: Change units with interactions
 
-SmartDeviceLink supports voice prompts and voice interactions with the user. These interactions should be used when your app needs the user to make a decision to something. The MobileWeather app is capable to change the units in the app settings. We will use an interaction choice set to change the unit in SmartDeviceLink.
+SmartDeviceLink supports voice prompts and voice interactions with the user. These interactions should be used when your app needs the user to make a decision. The MobileWeather app is capable of changing which units it uses in the app settings. In this section, we will use an interaction choice set to change the units in SmartDeviceLink.
 
-Interaction choice sets are a set of choices that an app can send to the head unit. After they are created an app can perform these choice sets multiple times. For this reason choice sets need a unique ID. Each choice of a set also needs a unique ID that will be sent to the app when the user made a choice.
+Interaction choice sets are a set of choices that an app can send to the head unit. After they are created an app can use these choice sets multiple times. For this reason choice sets need a unique ID. Each choice of a set also needs a unique ID, which will be sent to the app when the user makes a choice.
 
-The choice set we want to create to change the units can be created right after the app was started on the head unit. To perform this interaction we will add a voice command called "change units". This command will call a method to perform this interaction to change the unit. 
+The choice set we want to create to change the units can be created right after the app is started on the head unit. To perform this interaction we will add a voice command called "change units".
 
-If you want to have a look at the result of this section, please feel free to check out the changes to the project. Still you may not come around going through step 1 of section 1 to create the SmartDeviceLink SDK.
+If you want to see the resulting code for this section, use:
 
 ```
 $ git checkout section-3
@@ -14,7 +14,7 @@ $ git checkout section-3
 
 ## Step 1: Create interaction choice set
 
-First we need to create an interaction choice set to select a unit type. We can select metric or imperial. These two choices will be the elements of your choice set. As already mentioned we need unique Ids for the choices and the choice set. Similar to voice commands we will define integer numbers for this. We also need to write a method that creates this choice set.
+First we need to create an interaction choice set to select a unit type. We can choose metric or imperial. These two choices will be the elements of your choice set. As already mentioned we need unique Ids for the choices and the choice set. We also need to write a method that creates this choice set.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -47,9 +47,9 @@ First we need to create an interaction choice set to select a unit type. We can 
 }
 ```
 
-The most important parameter of this request is the choice set array. The Choice class provides the significant data for the head unit. Each choice will get a unique id and will be set to the name of the unit type. The parameter to set VR commands is an array that can hold multiple voice commands. This makes things easier if multiple, voice related options apply to one choice. This can happen if you want the user to pick a week day but you want "today" to be available, too. In this case you would have an array containing e.g. "Monday" and "Today" for the choice for Monday.
+The most important parameter of this request is the choice set array. Each choice will get a unique id and will be set to the name of the unit type. The parameter to set VR commands is an array that can hold multiple voice commands. This makes things easier if multiple, related options apply to one choice. For example, if you want the user to choose from a list of weekdays, but want "today" to be a valid response as well, you would have an array containing "Monday" and "today" for the choice of Monday (with "today" added to the appropriate day's array of VR commands, of course).
 
-Now we need to call this method when the app gets started.
+Now we need to call this method when the app is started.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -64,7 +64,7 @@ Now we need to call this method when the app gets started.
 }
 ```
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-3.1
@@ -72,7 +72,7 @@ $ git checkout step-3.1
 
 ## Step 2: Perform interaction request
 
-In the previous step, we have added a method to create an interaction choice set. We now need a method to perform this interaction choice set.
+In the previous step we added a method to create an interaction choice set. We now need a method to perform this interaction choice set.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -91,13 +91,13 @@ In the previous step, we have added a method to create an interaction choice set
 }
 ```
 
-This method will send a request to perform the interaction. Interactions can be performed in different modes. The interaction modes are:
+This method will send a request to perform the interaction. Interactions can be performed in different modes:
 
 * **VR_ONLY** to perform an interaction only in voice mode. The user will be able to select a choice by speaking out the choice.
 * **MANUAL_ONLY** to perform an interaction only in manual mode. The user will be able to scroll 
 * **BOTH** to perform an interaction first in voice mode and if this fails in manual mode. 
 
-The interaction mode can be set using the parameter. The voice command that we will add now to perform this interaction can be called through voice or through the in-app menu. We will find out how the user performs this command and decide how to perform the interaction. But first we need to build the voice command.
+The interaction mode is set using the SDLInteractionMode parameter. The voice command that we're about to add to perform this interaction can be called via voice or the in-app menu. First we need to build the voice command.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -120,7 +120,7 @@ The interaction mode can be set using the parameter. The voice command that we w
 }
 ```
 
-This is very similar to the voice command to show the current conditions. Add this command right after the command to show the current conditions.
+This is very similar to the voice command to show the current conditions. Add this command right after the call to show the current conditions.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -136,7 +136,7 @@ This is very similar to the voice command to show the current conditions. Add th
 }
 ```
 
-Now the voice command is available to the user. There is one last thing missing. We need to react when the user performs this voice command. We will do this in the method of the `OnCommand` notification.
+Now the voice command is available to the user, but there's one last thing missing. We need to react when the user performs this voice command. We will do this in the `OnCommand` method.
 
 ```objc
 // file SmartDeviceLinkService.m
@@ -159,11 +159,11 @@ Now the voice command is available to the user. There is one last thing missing.
 }
 ```
 
-We added a new case covering the command ID to change the units. If this button is performed, we decide what interaction mode we want to perform the interaction. We make the decision by checking how the command was triggered. In case the user has performed the command through the in-app menu, we receive the MENU trigger source. When the user uses the voice engine and says the VR command, we receive VR.
+Here we've added a new case covering the change units command ID. If the button is pressed, we decide what interaction mode we want to perform the interaction. We make the decision by checking how the command was triggered. If the user performed the command through the in-app menu, we receive the MENU trigger source. When the user uses the voice engine and says the VR command, we receive VR.
 
-It's almost done. The user can now execute a voice command to change the units. The app will perform an interaction to request the unit type in either metric or imperial. The next step will cover how to handle the decision of the user.
+The user can now use a voice command to change units. The app will request the unit type in either metric or imperial. The next step will cover how to handle the decision of the user.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-3.2
@@ -233,7 +233,7 @@ The user can change the unit while current weather conditions are shown on the s
 
 Now when the user changes the units by using the interaction the app will update the unit settings of the app. This will trigger the notification update that calls the method to repeat the weather information.
 
-If you want to have a look at the result of this step, please feel free to check out the changes to the project.
+To see the result of this step:
 
 ```
 $ git checkout step-3.3
