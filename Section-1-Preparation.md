@@ -17,32 +17,32 @@ In order for your app to communicate with the vehicle you need to add the SmartD
 
 ### Use CocoaPods
 
-1. Make sure you don’t have MobileWeather opened in Xcode.
-2. Open the terminal app on your Mac.
-3. In the terminal, install or update to the latest version of Cocoapods.
+* Make sure you don’t have MobileWeather opened in Xcode.
+* Open the terminal app on your Mac.
+* In the terminal, install or update to the latest version of Cocoapods.
 ```
 $ sudo gem install cocoapods
 ```
-4. Navigate to the root directory of the mobile weather project, then make sure your current folder contains the MobileWeather.xcodeproj file.
+* Navigate to the root directory of the mobile weather project, then make sure your current folder contains the MobileWeather.xcodeproj file.
 ```
 $ cd sdlmobile_ios_mobileweather_tutorial
 $ ls
 MobileWeather     MobileWeather.xcodeproj
 ```
-5. Visit https://cocoapods.org/?q=smartdevicelink and copy the pod entry to the clipboard.
-6. Create a new Podfile and add the pod entry into it.
+* Visit https://cocoapods.org/?q=smartdevicelink and copy the pod entry to the clipboard.
+* Create a new Podfile and add the pod entry into it.
 ```
 $ pod init
 ```
-7. In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-alpha.3'` to the project's target.
-8. Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
+* In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-alpha.3'` to the project's target.
+* Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
 ```
 $ pod install
 $ ls
 MobileWeather            MobileWeather.xcworkspace  Podfile.lock
 MobileWeather.xcodeproj  Podfile                    Pods
 ```
-9. Open the new workspace
+* Open the new workspace
 ```
 $ open MobileWeather.xcworkspace
 ```
