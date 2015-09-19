@@ -1,4 +1,4 @@
-# Section 6: Concurrent and sequential operations
+# Concurrent and sequential operations
 
 SmartDeviceLink is capable of performing multiple requests at the same time. This means that an app does not need to wait for the responses to continue. This works great for most use cases but in some cases, the app must wait for an operation to finish before moving on.
 

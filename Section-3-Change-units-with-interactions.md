@@ -1,4 +1,4 @@
-# Section 3: Change units with interactions
+# Change units with interactions
 
 SmartDeviceLink supports voice prompts and voice interactions with the user. These interactions should be used when your app needs the user to make a decision. The MobileWeather app is capable of changing which units it uses in the app settings. In this section, we will use an interaction choice set to change the units in SmartDeviceLink.
 

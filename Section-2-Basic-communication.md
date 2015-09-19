@@ -1,4 +1,4 @@
-# Section 2: Basic communication
+# Basic communication
 
 The following steps will show you how RPCs work. This includes the most important requests, `Show`, `Speak`, `Alert`, `AddCommand` and the most important notification, `OnHMIStatus`. The request `RegisterAppInterface` has been used already in the previous steps. One step will show how to get head unit information from the response of `RegisterAppInterface` and the use of `ChangeRegistration`.
 
