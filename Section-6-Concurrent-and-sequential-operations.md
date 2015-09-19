@@ -157,7 +157,7 @@ The current functionality to show push notifications for weather alerts is not a
 }
 ```
 
-The code above will sort all weather alerts by the expiration date but instead of using the most recent alert it will create `Alert` requests for each one. All these requests will be added to an array which will be sent sequentially. Now, the app can set all these weather alerts to be shown to the user.
+The code above will sort all weather alerts by the expiration date but instead of using the most recent alert it will create `Alert` requests for each one. Each of these requests will be added to an array and sent sequentially. Now, the app can set all of these weather alerts to be shown to the user.
 
 To see the result of this step:
 
