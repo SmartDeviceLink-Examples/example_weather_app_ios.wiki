@@ -34,7 +34,7 @@ MobileWeather     MobileWeather.xcodeproj
 ```
 $ pod init
 ```
-* In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-alpha.3'` to the project's target.
+* In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-RC.1'` to the project's target.
 * Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
 ```
 $ pod install
