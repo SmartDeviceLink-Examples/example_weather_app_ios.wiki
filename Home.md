@@ -25,5 +25,5 @@ First, open and run the project in order to get used to the native version of Mo
 ### [Section 3: Change units with interactions](Section%203%20Change%20units%20with%20interactions)
 ### [Section 4: Work with lists for forecast](Section%204%20Work%20with%20lists%20for%20forecast)
 ### [Section 5: Work with lists for weather alerts](Section%205%20Work%20with%20lists%20for%20weather%20alerts)
-### [Section 6: Concurrent and sequential operations](Section%205%20Concurrent%20and%20sequential%20operations)
-### [Section 7: Work with files and images](Section%206%20Work%20with%20files%20and%20images)
+### [Section 6: Concurrent and sequential operations](Section%206%20Concurrent%20and%20sequential%20operations)
+### [Section 7: Work with files and images](Section%207%20Work%20with%20files%20and%20images)
