@@ -30,7 +30,7 @@ $ ls
 MobileWeather     MobileWeather.xcodeproj
 ```
 * Visit https://cocoapods.org/?q=smartdevicelink and copy the pod entry to the clipboard.
-* Create a new Podfile and add the pod entry into it.
+* Create a new Podfile.
 ```
 $ pod init
 ```
