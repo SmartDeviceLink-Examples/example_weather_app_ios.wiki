@@ -199,7 +199,7 @@ The above example shows the request to add the voice command for "current condit
 ```objc
 // file SmartDeviceLinkService.m
 
-- (void)onCommmand:(SDLOnCommand *)notification {
+- (void)onOnCommmand:(SDLOnCommand *)notification {
   WeatherDataManager *manager = [WeatherDataManager sharedManager];
   NSInteger command = [[notification cmdID] integerValue];
   switch (command) {
