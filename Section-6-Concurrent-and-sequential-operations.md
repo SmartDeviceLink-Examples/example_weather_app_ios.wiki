@@ -1,5 +1,3 @@
-# Section 6: Concurrent and sequential operations
-
 SmartDeviceLink is capable of handling multiple requests at the same time. This means that an app does not need to wait for responses to continue. This works great for most use cases, but sometimes the app must wait for an operation to finish before moving on.
 
 The steps that follow show how to use alerts, only one of which may be presented to the user at any given time. If you send multiple alert requests at once, the head unit will flicker through all of your alerts and end up showing only the last one. SmartDeviceLink will not wait until the current alert is dismissed before showing the next alert.

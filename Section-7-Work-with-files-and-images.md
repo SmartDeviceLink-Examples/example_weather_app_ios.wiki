@@ -1,5 +1,3 @@
-# Section 7: Work with files and images
-
 Presenting textual weather conditions and forecasts can be kind of boring. It would be nice if the app could show icons for the current weather condition on the head unit. This can be done with SmartDeviceLink.
 
 If you want to see the resulting code for this section, use:

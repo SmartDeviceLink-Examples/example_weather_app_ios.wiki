@@ -1,5 +1,3 @@
-# Section 3: Change units with interactions
-
 SmartDeviceLink supports voice prompts and voice interactions with the user. These interactions should be used when your app needs the user to make a decision. The MobileWeather app is capable of changing which units it uses in the app settings. In this section, we will use an interaction choice set to change the units in SmartDeviceLink.
 
 Interaction choice sets are a set of choices that an app can send to the head unit. After they are created an app can use these choice sets multiple times. For this reason choice sets need a unique ID. Each choice of a set also needs a unique ID, which will be sent to the app when the user makes a choice.

@@ -1,5 +1,3 @@
-# Section 4: Work with lists for forecast
-
 Many apps want to show a list of results to the user. Usually an interaction choice set is a good solution when a user has to select an element from a list, but there are use cases where you want the user to do more with the list. Imagine you develop an app to play music in a playlist. The playlist can be seen as a list that contains audio files. The user should not pick an audio file instead the app should start playing with the first one and give features to skip through the list. This section of the tutorial will add daily and hourly forecasts and the list of weather alerts to the app. All of them can be seen as a list and the user will be able to skip through the days or hours of a forecast and through the list of weather alerts.
 
 If you want to see the resulting code for this section, use:

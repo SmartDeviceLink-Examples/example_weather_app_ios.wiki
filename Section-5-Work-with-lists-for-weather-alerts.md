@@ -1,5 +1,3 @@
-# Section 5: Work with lists for weather alerts
-
 Right now the app is capable of handling lists of daily and hourly forecasts, but the user has only one chance to recognize a weather alert, by looking at the push notification. We should provide a list of all weather alerts to the user to enable a review of them. This section of the tutorial will make use of what we learned from the section before and list all weather alerts to the user. 
 
 If you want to see the resulting code for this section, use:
