@@ -16,6 +16,7 @@ In order for your app to communicate with the vehicle you need to add the SmartD
 ### Use CocoaPods
 
 1. Make sure you don’t have MobileWeather opened in Xcode.
+
 2. Open the terminal app on your Mac.
 3. In the terminal, install or update to the latest version of Cocoapods.
 
