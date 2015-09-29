@@ -19,39 +19,39 @@ In order for your app to communicate with the vehicle you need to add the SmartD
 2. Open the terminal app on your Mac.
 3. In the terminal, install or update to the latest version of Cocoapods.
 
-```
-$ sudo gem install cocoapods
-```
+  ```
+  $ sudo gem install cocoapods
+  ```
 
 4. Navigate to the root directory of the mobile weather project, then make sure your current folder contains the MobileWeather.xcodeproj file.
 
-```
-$ cd sdlmobile_ios_mobileweather_tutorial
-$ ls
-MobileWeather     MobileWeather.xcodeproj
-```
+  ```
+  $ cd sdlmobile_ios_mobileweather_tutorial
+  $ ls
+  MobileWeather     MobileWeather.xcodeproj
+  ```
 
 5. Create a new Podfile.
 
-```
-$ pod init
-```
+  ```
+  $ pod init
+  ```
 
 6. In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-RC.2'` to the project's target.
 7. Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
 
-```
-$ pod install
-$ ls
-MobileWeather            MobileWeather.xcworkspace  Podfile.lock
-MobileWeather.xcodeproj  Podfile                    Pods
-```
+  ```
+  $ pod install
+  $ ls
+  MobileWeather            MobileWeather.xcworkspace  Podfile.lock
+  MobileWeather.xcodeproj  Podfile                    Pods
+  ```
 
 8. Open the new workspace
 
-```
-$ open MobileWeather.xcworkspace
-```
+  ```
+  $ open MobileWeather.xcworkspace
+  ```
 
 CocoaPods has now downloaded the SmartDeviceLink SDK and configured the MobileWeather project.
 
