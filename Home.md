@@ -20,10 +20,10 @@ You should now be able to open the project and build the app for your device. Ev
 First, open and run the project in order to get used to the native version of MobileWeather. The app will ask you for an API key, which you can get from https://developer.forecast.io/ after registering. Then, go to the Settings app on your phone or simulator and enter your API key in the MobileWeather settings. After familiarizing yourself with the native version, close Xcode and the terminal.
 
 ## [Home](Home)
-### [Section 1: Preparation](Section%201%3A%20Preparation)
-### [Section 2: Basic communication](Section%202%3A%20Basic%20communication)
-### [Section 3: Change units with interactions](Section%203%3A%20Change%20units%20with%20interactions)
-### [Section 4: Work with lists for forecast](Section%204%3A%20Work%20with%20lists%20for%20forecast)
-### [Section 5: Work with lists for weather alerts](Section%205%3A%20Work%20with%20lists%20for%20weather%20alerts)
-### [Section 6: Concurrent and sequential operations](Section%206%3A%20Concurrent%20and%20sequential%20operations)
-### [Section 7: Work with files and images](Section%207%3A%20Work%20with%20files%20and%20images)
+### [Section 1: Preparation](Section%201%20Preparation)
+### [Section 2: Basic communication](Section%202%20Basic%20communication)
+### [Section 3: Change units with interactions](Section%203%20Change%20units%20with%20interactions)
+### [Section 4: Work with lists for forecast](Section%204%20Work%20with%20lists%20for%20forecast)
+### [Section 5: Work with lists for weather alerts](Section%205%20Work%20with%20lists%20for%20weather%20alerts)
+### [Section 6: Concurrent and sequential operations](Section%206%20Concurrent%20and%20sequential%20operations)
+### [Section 7: Work with files and images](Section%207%20Work%20with%20files%20and%20images)
