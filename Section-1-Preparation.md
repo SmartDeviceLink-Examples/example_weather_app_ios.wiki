@@ -78,7 +78,7 @@ com.ford.sync.prot0
 
 The SDK and the vehicle will use one of these protocols for communication, allowing up to 30 apps to connect to the vehicle at one time. See below the changes to the Info.plist file in XML representation:
 
-```
+```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>external-accessory</string>
