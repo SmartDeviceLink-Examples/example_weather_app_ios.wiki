@@ -29,12 +29,11 @@ $ cd sdlmobile_ios_mobileweather_tutorial
 $ ls
 MobileWeather     MobileWeather.xcodeproj
 ```
-* Visit https://cocoapods.org/?q=smartdevicelink and copy the pod entry to the clipboard.
 * Create a new Podfile.
 ```
 $ pod init
 ```
-* In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-RC.1'` to the project's target.
+* In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-RC.2'` to the project's target.
 * Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
 ```
 $ pod install
