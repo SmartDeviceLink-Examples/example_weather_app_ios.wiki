@@ -4,7 +4,7 @@ This tutorial is designed to show you how to include the SmartDeviceLink SDK in 
 The code for MobileWeather can be cloned from the following repository.
 
 ```
-$ git clone https://bitbucket.org/fmcalt/sdlmobile_ios_mobileweather_tutorial
+$ git clone https://github.com/smartdevicelink/sdl_mobileweather_tutorial_ios.git
 ```
 
 Please checkout the original source code of MobileWeather without any code related to SmartDeviceLink using the “clean” tag. Every step of this tutorial is based on this clean code.
