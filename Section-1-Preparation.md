@@ -38,7 +38,15 @@ In order for your app to communicate with the vehicle you need to add the SmartD
   $ pod init
   ```
 
-6. In the Podfile, add `pod 'SmartDeviceLink-iOS',  '4.0.0-RC.2'` to the project's target.
+6. In the Podfile, add 
+
+  ```
+  target 'MobileWeather' do
+  pod 'SmartDeviceLink-iOS',  '~> 4.1.0'
+  end
+  ```
+to the project's target. It will cause CocoaPods to use the latest 4.1.x version of the SmartDeviceLink framework.
+
 7. Install CocoaPods and the SDK to the project. CocoaPods will create a new workspace. This workspace will contain the original project and a Pods project.
 
   ```
