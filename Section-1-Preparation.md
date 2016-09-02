@@ -27,7 +27,7 @@ In order for your app to communicate with the vehicle you need to add the SmartD
 4. Navigate to the root directory of the mobile weather project, then make sure your current folder contains the MobileWeather.xcodeproj file.
 
   ```
-  $ cd sdlmobile_ios_mobileweather_tutorial
+  $ cd sdl_mobileweather_tutorial_ios
   $ ls
   MobileWeather     MobileWeather.xcodeproj
   ```
