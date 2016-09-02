@@ -10,7 +10,7 @@ $ git clone https://github.com/smartdevicelink/sdl_mobileweather_tutorial_ios.gi
 Please checkout the original source code of MobileWeather without any code related to SmartDeviceLink using the “clean” tag. Every step of this tutorial is based on this clean code.
 
 ```
-$ cd sdlmobile_ios_mobileweather_tutorial
+$ cd sdl_mobileweather_tutorial_ios
 $ git checkout clean
 ```
 
